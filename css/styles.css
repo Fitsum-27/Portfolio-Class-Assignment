@@ -1,0 +1,153 @@
+:root{
+	/* Color palette supplied by user (Color Hunt) */
+	--primary-dark: #001F3F; /* deep navy */
+	--primary-mid:  #3A6D8C; /* teal-blue */
+	--primary-light:#6A9AB0; /* soft blue */
+	--accent:       #EAD8B1; /* warm sand */
+
+	/* Map to previous semantic names for compatibility */
+	--dark-1: var(--primary-dark);
+	--dark-2: var(--primary-mid);
+	--muted:  var(--primary-light);
+	--bg:     #F8FBFD; /* very light bluish background to pair with palette */
+
+	--container-width: 1100px;
+}
+
+/* Base reset and typography */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+	margin:0;
+	font-family: 'Ubuntu', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	/* Dark navy page background with light text */
+	background: var(--dark-1);
+	color: var(--accent);
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+}
+
+.container{
+	max-width:var(--container-width);
+	margin:0 auto;
+	padding:1rem;
+}
+
+/* Header / nav */
+.site-header{background:transparent;}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;gap:1rem;align-items:center}
+.nav-list a{color:var(--accent);text-decoration:none;padding:.25rem .5rem;border-radius:4px}
+/* Use subtle light chips for active/hover on dark background */
+.nav-list a.active{background: rgba(234,216,177,0.16); color: var(--accent)}
+.nav-list a:hover{background: rgba(234,216,177,0.08); color: var(--accent)}
+.brand{font-weight:700;color:var(--accent);text-decoration:none;display:inline-block}
+
+/* Hero */
+.hero{padding:3rem 0}
+.hero-grid{display:grid;grid-template-columns:1fr 320px;gap:2rem;align-items:center}
+.name{font-size:2.25rem;margin:.25rem 0;color:var(--accent)}
+.intro{font-size:1.05rem;color:var(--accent);line-height:1.5}
+.profile-pic{width:100%;max-width:320px;border-radius:10px;display:block;object-fit:cover
+	/* subtle framed look: light sand border and tiny inner padding */
+	;border:3px solid rgba(234,216,177,0.18);padding:4px;background:rgba(234,216,177,0.02);box-shadow:0 6px 18px rgba(0,0,0,0.45)}
+/* Buttons: light sand background with dark text for contrast on navy bg */
+.btn{display:inline-block;background:var(--accent);color:var(--dark-1);padding:.6rem 1rem;border-radius:6px;text-decoration:none;border:0}
+.btn-outline{background:transparent;border:2px solid var(--accent);color:var(--accent);margin-left:.5rem}
+
+/* Pages */
+.page h1{font-size:1.6rem;margin:1rem 0}
+.about-page .about-intro{margin-bottom:1rem}
+.education, .experience, .skills, .hobbies{
+	margin:1rem 0;
+	padding:1rem;
+	/* subtle light panel to separate from dark background */
+	background: rgba(234,216,177,0.06);
+	border-radius:8px;
+	border: 1px solid rgba(234,216,177,0.08);
+	color: var(--accent);
+}
+.skills-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.5rem;padding:0;margin:0;list-style:none}
+.skills-list li{
+	/* remove white background so items blend with dark theme; keep a subtle border */
+	background: transparent;
+	padding:.5rem;
+	border-radius:4px;
+	color:var(--accent);
+	border: 1px solid rgba(234,216,177,0.06);
+}
+
+/* Contact page layout (two panels) */
+.contact-page{padding:3rem 0}
+.contact-page h1{font-size:2.25rem;margin-bottom:1.5rem;color:var(--accent)}
+.contact-grid{
+	display:grid;
+	grid-template-columns:1fr 1fr;
+	gap:2.5rem;
+	align-items:start;
+	max-width:1100px;
+	margin:0 auto;
+}
+.panel{
+	padding:2rem;
+	border-radius:10px;
+	background: linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.12));
+	border: 1px solid rgba(255,255,255,0.03);
+	box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+	color:var(--accent);
+}
+.panel h2{margin-top:0;margin-bottom:1rem;font-size:1.6rem;color:var(--accent)}
+.panel h3{margin-bottom:.5rem;color:var(--accent)}
+.contact-block{margin:1rem 0}
+.social-list{list-style:none;padding:0;margin:0}
+.social-list li{margin:.45rem 0}
+.social-list a{color:var(--accent);text-decoration:none}
+
+.panel-form{display:grid;gap:0.75rem}
+.panel-form input[type="text"],.panel-form input[type="email"],.panel-form textarea{width:100%;padding:.8rem;border-radius:6px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:var(--accent)}
+.panel-form label{color:var(--accent);font-weight:600}
+.form-actions{margin-top:1rem;display:flex;justify-content:flex-end}
+.form-actions .btn{min-width:160px}
+
+@media (max-width:900px){
+	.contact-grid{grid-template-columns:1fr;gap:1.25rem}
+}
+
+/* Projects */
+.projects-page .project{display:grid;grid-template-columns:1fr 320px;gap:1rem;align-items:center;padding:1rem 0}
+.project-copy h2{margin:.25rem 0}
+.project-media img{width:100%;border-radius:6px;display:block;box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+.links a{color:var(--accent)}
+
+/* Contact form */
+form{display:grid;gap:.6rem;max-width:720px}
+label{font-weight:600;color:var(--accent)}
+input[type="text"],input[type="email"],textarea{padding:.6rem;border:1px solid rgba(255,255,255,0.06);border-radius:6px;font-family:inherit;background:rgba(255,255,255,0.03);color:var(--accent)}
+button[type="submit"]{width:max-content}
+
+/* Footer */
+.site-footer{margin-top:3rem;padding:1.5rem 0;color:var(--accent)}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.social a{margin-left:.5rem;color:var(--accent);text-decoration:none}
+
+/* Small screens */
+@media (max-width:900px){
+	.hero-grid, .projects-page .project{grid-template-columns:1fr}
+	.hero{padding:2rem 0}
+	.footer-inner{flex-direction:column;align-items:flex-start}
+
+	.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+	.nav-list{list-style:none;margin:0;padding:0;display:flex;gap:1rem;align-items:center}
+	.nav-list a{color:var(--accent);text-decoration:none;padding:.25rem .5rem;border-radius:4px}
+	.nav-list a.active{background: rgba(234,216,177,0.16); color: var(--accent)}
+	.nav-list a:hover{background: rgba(234,216,177,0.08); color: var(--accent)}
+}
+
+@media (max-width:480px){
+	.name{font-size:1.6rem}
+	.nav-list{gap:.5rem;font-size:.95rem}
+}
+
+/* Utility */
+.links a{word-break:break-word}
+
